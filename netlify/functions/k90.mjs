@@ -1,6 +1,5 @@
 import { createHash } from 'node:crypto'
 
-const DEFAULT_PASSWORD = 'Komatsu90!'
 const MAX_INQUIRIES = 400
 
 const json = (data, status = 200) =>
@@ -45,11 +44,12 @@ function safeEq(a, b) {
 }
 
 function passwordOk(password) {
+  // 비밀번호는 Netlify 환경변수에서만 읽는다. 둘 다 없으면 관리자 화면은 잠긴다.
   const got = String(password || '')
-  const expected = process.env.ADMIN_PASSWORD || DEFAULT_PASSWORD
-  if (got === expected) return true
-  const expectedHash = (process.env.ADMIN_PASSWORD_SHA256 || sha256(expected)).toLowerCase()
-  return safeEq(sha256(got), expectedHash)
+  const plain = process.env.ADMIN_PASSWORD || ''
+  const hash = (process.env.ADMIN_PASSWORD_SHA256 || '').toLowerCase()
+  if (!got || (!plain && !hash)) return false
+  return safeEq(sha256(got), hash || sha256(plain))
 }
 
 function clip(v, n) {
