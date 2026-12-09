@@ -4,4 +4,4 @@ Disallow: /admin.html
 Disallow: /admin
 Disallow: /api/
 
-Sitemap: https://brilliant-yeot-20afd1.netlify.app/sitemap.xml
+Sitemap: https://thekomatsu90.com/sitemap.xml
